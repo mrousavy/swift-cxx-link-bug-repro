@@ -1,5 +1,7 @@
 # Swift/C++ interop link bug repro
 
+Reproduction for https://github.com/swiftlang/swift/issues/88710
+
 A minimal SwiftPM package that reproduces an undefined-symbol link error when
 Swift's Cxx interop synthesizes `Equatable` for a C++ struct whose
 `operator==` is declared as a defaulted in-class `friend` and is not
