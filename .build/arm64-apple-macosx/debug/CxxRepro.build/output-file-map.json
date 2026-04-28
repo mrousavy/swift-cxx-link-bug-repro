@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/master.swiftdeps"
+  },
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxRepro/main.swift": {
+    "dependencies": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.d",
+    "object": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swift.o",
+    "swiftmodule": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swiftdeps",
+    "diagnostics": "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.dia"
+  }
+}

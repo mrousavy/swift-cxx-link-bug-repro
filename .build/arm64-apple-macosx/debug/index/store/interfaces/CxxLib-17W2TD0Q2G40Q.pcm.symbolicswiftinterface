@@ -1,0 +1,15 @@
+// Swift interface for module 'CxxLib'
+public enum mylib {
+
+    public struct MyStruct {
+
+        public init()
+
+        public init(value: Int32)
+
+        public var value: Int32
+    }
+}
+
+public func == (lhs: mylib.MyStruct, rhs: mylib.MyStruct) -> Bool
+

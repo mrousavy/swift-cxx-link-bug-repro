@@ -1,0 +1,98 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "CxxLib-arm64-apple-macosx26.0-debug.module": ["<CxxLib-arm64-apple-macosx26.0-debug.module>"]
+  "CxxRepro-arm64-apple-macosx26.0-debug.exe": ["<CxxRepro-arm64-apple-macosx26.0-debug.exe>"]
+  "CxxRepro-arm64-apple-macosx26.0-debug.module": ["<CxxRepro-arm64-apple-macosx26.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<CxxLib-arm64-apple-macosx26.0-debug.module>","<CxxRepro-arm64-apple-macosx26.0-debug.exe>","<CxxRepro-arm64-apple-macosx26.0-debug.module>"]
+  "test": ["<CxxLib-arm64-apple-macosx26.0-debug.module>","<CxxRepro-arm64-apple-macosx26.0-debug.exe>","<CxxRepro-arm64-apple-macosx26.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxRepro/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro":
+    is-mutated: true
+commands:
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o":
+    tool: clang
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/CxxLib.cpp"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o"]
+    description: "Compiling CxxLib CxxLib.cpp"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang","-fobjc-arc","-target","arm64-apple-macosx13.0","-O0","-DSWIFT_PACKAGE=1","-DDEBUG=1","-fblocks","-index-store-path","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/index/store","-I","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/include","-isysroot","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-fPIC","-g","-g","-MD","-MT","dependencies","-MF","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.d","-std=c++20","-c","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/CxxLib.cpp","-o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o"]
+    deps: "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.d"
+
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro-entitlement.plist"]
+    description: "Write auxiliary file /Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro-entitlement.plist"
+
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxRepro/main.swift"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/sources"]
+    description: "Write auxiliary file /Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/sources"
+
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swift.o"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.product/Objects.LinkFileList"
+
+  "/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<CxxLib-arm64-apple-macosx26.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o"]
+    outputs: ["<CxxLib-arm64-apple-macosx26.0-debug.module>"]
+
+  "<CxxRepro-arm64-apple-macosx26.0-debug.exe>":
+    tool: phony
+    inputs: ["<CxxRepro-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    outputs: ["<CxxRepro-arm64-apple-macosx26.0-debug.exe>"]
+
+  "<CxxRepro-arm64-apple-macosx26.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swift.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/Modules/CxxRepro.swiftmodule"]
+    outputs: ["<CxxRepro-arm64-apple-macosx26.0-debug.module>"]
+
+  "C.CxxRepro-arm64-apple-macosx26.0-debug.exe":
+    tool: shell
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swift.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.product/Objects.LinkFileList"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/CxxRepro"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-lc++","-L","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug","-o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro","-module-name","CxxRepro","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_CxxRepro_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx13.0","-Xlinker","-add_ast_path","-Xlinker","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/Modules/CxxRepro.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.CxxRepro-arm64-apple-macosx26.0-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro-entitlement.plist"]
+    outputs: ["<CxxRepro-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/CxxRepro"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro-entitlement.plist","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro"]
+
+  "C.CxxRepro-arm64-apple-macosx26.0-debug.module":
+    tool: shell
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxRepro/main.swift","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/CxxLib.cpp.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/sources"]
+    outputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/main.swift.o","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/Modules/CxxRepro.swiftmodule"]
+    description: "Compiling Swift Module 'CxxRepro' (1 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","CxxRepro","-emit-dependencies","-emit-module","-emit-module-path","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/Modules/CxxRepro.swiftmodule","-output-file-map","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/output-file-map.json","-incremental","-c","@/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro.build/sources","-I","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-Xcc","-fmodule-map-file=/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxLib.build/module.modulemap","-Xcc","-I","-Xcc","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/include","-module-cache-path","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","CxxRepro_main","-swift-version","5","-cxx-interoperability-mode=default","-Xcc","-std=c++20","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","swift_cxx_link_bug_repro"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxLib/","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Sources/CxxRepro/","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Package.swift","/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

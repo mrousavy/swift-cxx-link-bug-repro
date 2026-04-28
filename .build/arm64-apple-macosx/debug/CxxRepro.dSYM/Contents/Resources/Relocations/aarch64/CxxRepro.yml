@@ -1,0 +1,14 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/mrousavy/Projects/react-native-nitro/swift-cxx-link-bug-repro/.build/arm64-apple-macosx/debug/CxxRepro'
+relocations:
+  - { offset: 0x188, size: 0x8, addend: 0x0, symName: '_$s8CxxRepro1sSo5mylibO8MyStructVvp', symObjAddr: 0x1BA4, symBinAddr: 0x100008000, symSize: 0x0 }
+  - { offset: 0x195, size: 0x8, addend: 0x0, symName: _CxxRepro_main, symObjAddr: 0x0, symBinAddr: 0x1000007B8, symSize: 0xD8 }
+  - { offset: 0x1B2, size: 0x8, addend: 0x0, symName: '_$s8CxxRepro8areEqualySbSo5mylibO8MyStructV_AFtF', symObjAddr: 0xD8, symBinAddr: 0x100000890, symSize: 0x54 }
+  - { offset: 0x200, size: 0x8, addend: 0x0, symName: '_$sSa12_endMutationyyF', symObjAddr: 0x1F0, symBinAddr: 0x1000009A8, symSize: 0xC }
+  - { offset: 0x248, size: 0x8, addend: 0x0, symName: '_$ss27_finalizeUninitializedArrayySayxGABnlF', symObjAddr: 0x12C, symBinAddr: 0x1000008E4, symSize: 0x40 }
+  - { offset: 0x270, size: 0x8, addend: 0x0, symName: '_$ss5print_9separator10terminatoryypd_S2StFfA0_', symObjAddr: 0x16C, symBinAddr: 0x100000924, symSize: 0x2C }
+  - { offset: 0x28B, size: 0x8, addend: 0x0, symName: '_$ss5print_9separator10terminatoryypd_S2StFfA1_', symObjAddr: 0x198, symBinAddr: 0x100000950, symSize: 0x2C }
+  - { offset: 0x365, size: 0x8, addend: 0x0, symName: __ZN5mylibeqERKNS_8MyStructES2_, symObjAddr: 0x1C4, symBinAddr: 0x10000097C, symSize: 0x2C }
+  - { offset: 0x384, size: 0x8, addend: 0x0, symName: __ZN5mylibeqERKNS_8MyStructES2_, symObjAddr: 0x1C4, symBinAddr: 0x10000097C, symSize: 0x2C }
+...
